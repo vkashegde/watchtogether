@@ -1,0 +1,7 @@
+# Not needed by the Vercel build (see vercel-build.sh) — excluding them
+# keeps CLI-based deploy uploads smaller.
+test/
+supabase/
+.idea/
+*.iml
+env/
