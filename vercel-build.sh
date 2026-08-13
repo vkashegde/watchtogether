@@ -9,16 +9,20 @@ FLUTTER_VERSION="3.38.3"
 FLUTTER_HOME="$HOME/flutter"
 
 if [ ! -d "$FLUTTER_HOME" ]; then
-  git clone https://github.com/flutter/flutter.git --depth 1 "$FLUTTER_HOME"
-  (
-    cd "$FLUTTER_HOME"
-    git fetch --depth 1 origin "refs/tags/$FLUTTER_VERSION"
-    git checkout FETCH_HEAD
-  )
+  # Cloning the tag directly via --branch (rather than a two-step
+  # clone-then-fetch) is what actually leaves a local tag ref in place —
+  # the Flutter tool computes its own version with `git describe`, and
+  # without that ref it silently reports "0.0.0-unknown", which then
+  # fails pub's SDK version solving for every dependency.
+  git clone https://github.com/flutter/flutter.git \
+    --branch "$FLUTTER_VERSION" \
+    --depth 1 \
+    "$FLUTTER_HOME"
 fi
 
 export PATH="$PATH:$FLUTTER_HOME/bin"
 
+flutter --version
 flutter config --enable-web --no-analytics
 flutter pub get
 
