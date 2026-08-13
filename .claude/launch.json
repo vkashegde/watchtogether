@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "watchtogether-web",
+      "runtimeExecutable": "flutter",
+      "runtimeArgs": [
+        "run",
+        "-d",
+        "chrome",
+        "--web-port",
+        "5959",
+        "--dart-define-from-file=env/dev.json"
+      ],
+      "port": 5959
+    }
+  ]
+}
